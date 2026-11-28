@@ -52,14 +52,16 @@ export function Listen() {
         if (!alive()) break
         const p = resolve(ph, settings)
         setCurrent(p)
+        setStage('en')
+        await voice.en(p.en)
+        if (!alive()) break
         if (mode === 'quiz') {
-          setStage('en')
-          await voice.en(p.en)
-          if (!alive()) break
           setStage('pause')
           await wait(settings.pause * 1000)
-          if (!alive()) break
+        } else {
+          await wait(800)
         }
+        if (!alive()) break
         setStage('ro')
         await voice.ro(p.ro)
         if (!alive()) break
@@ -101,7 +103,7 @@ export function Listen() {
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
               {mode === 'quiz'
                 ? `Hear the English, say the Romanian out loud in the ${settings.pause}s gap, then hear the answer twice.`
-                : 'Hear each Romanian phrase at normal speed, then slowly. Shadow along.'}
+                : 'Hear the English, then the Romanian at normal speed and again slowly. Shadow along, no screen needed.'}
             </p>
           </div>
 

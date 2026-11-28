@@ -21,7 +21,7 @@ export function useVoice() {
   const { settings } = useSettings()
   return {
     ro: (text: string, slow = false) =>
-      speak(text, { lang: 'ro', rate: slow ? settings.rate * 0.6 : settings.rate, voice: settings.roVoice }),
+      speak(text, { lang: 'ro', rate: slow ? settings.rate * 0.4 : settings.rate, voice: settings.roVoice }),
     en: (text: string) => speak(text, { lang: 'en', rate: 1, voice: settings.enVoice }),
     stop,
   }

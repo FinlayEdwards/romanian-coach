@@ -9,7 +9,7 @@ export interface Settings {
   myGender: Gender
   partnerGender: Gender
   newPerDay: number
-  /** Speech rate for normal Romanian playback (slow mode uses ~60% of it). */
+  /** Speech rate for normal Romanian playback (slow mode uses ~40% of it). */
   rate: number
   roVoice: string | null
   enVoice: string | null
